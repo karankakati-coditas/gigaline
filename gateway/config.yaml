@@ -1,0 +1,28 @@
+model_list:
+  - model_name: planner
+    litellm_params:
+      model: openai/qwen3-coder-next
+      api_base: os.environ/MODEL_BASE
+      api_key: os.environ/MODEL_KEY
+  - model_name: coder
+    litellm_params:
+      model: openai/qwen3-coder-next
+      api_base: os.environ/MODEL_BASE
+      api_key: os.environ/MODEL_KEY
+  - model_name: reviewer
+    litellm_params:
+      model: openai/qwen3-coder-next
+      api_base: os.environ/MODEL_BASE
+      api_key: os.environ/MODEL_KEY
+  - model_name: fast
+    litellm_params:
+      model: openai/qwen3-coder-next
+      api_base: os.environ/MODEL_BASE
+      api_key: os.environ/MODEL_KEY
+
+litellm_settings:
+  num_retries: 3
+  request_timeout: 600
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

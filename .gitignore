@@ -1,0 +1,9 @@
+﻿# secrets and local state
+profiles/*.env
+!profiles/example.env
+.env
+node_modules/
+factory-logs/
+SETUP_NOTES.md
+.opencode/package.json
+.opencode/package-lock.json

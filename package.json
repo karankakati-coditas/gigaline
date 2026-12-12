@@ -1,0 +1,19 @@
+{
+  "name": "gigaline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GigaLine: an AI software factory that turns requirements into tested, shipped code",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "check": "pnpm lint && node scripts/check-forbidden.mjs",
+    "gateway": "pwsh -File scripts/start-gateway.ps1",
+    "watch:issues": "node scripts/issue-watcher.mjs",
+    "report": "node scripts/report.mjs"
+  }
+}

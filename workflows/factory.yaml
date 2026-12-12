@@ -1,0 +1,69 @@
+name: factory
+description: GigaLine pipeline. Turns a requirement into tested, shipped code in eight stages - intake, understand, spec, tdd, implement, review, verify, ship.
+# Install into a target repository with:
+#   mkdir -p .archon/workflows && cp <gigaline>/workflows/factory.yaml .archon/workflows/
+# Run it from the target repository:
+#   archon workflow run factory --no-worktree "<one-paragraph requirement>"
+provider: pi
+
+nodes:
+  - id: intake
+    model: litellm/fast
+    prompt: |
+      You are the GigaLine intake agent. Use Git Bash style commands.
+      Turn this requirement into a scoped job: restate it, list assumptions and open questions.
+      Requirement: $ARGUMENTS
+
+  - id: understand
+    depends_on: [intake]
+    model: litellm/planner
+    prompt: |
+      You are the GigaLine analyst (read-only). Use Git Bash style commands.
+      Explore this repository: structure, conventions, test setup. Then say what the job touches.
+      Job: $intake.output
+
+  - id: spec
+    depends_on: [understand]
+    model: litellm/planner
+    prompt: |
+      You are the GigaLine spec writer. Use Git Bash style commands.
+      Write an OpenSpec change under openspec/ with testable acceptance criteria.
+      Job: $intake.output
+      Repository notes: $understand.output
+
+  - id: tdd
+    depends_on: [spec]
+    model: litellm/coder
+    prompt: |
+      You are the GigaLine test writer. Use Git Bash style commands.
+      From the spec, write failing tests first. Never weaken or delete existing tests.
+      Spec summary: $spec.output
+
+  - id: tdd-lock
+    depends_on: [tdd]
+    bash: "git add -A && git -c user.name=\"$FACTORY_GIT_NAME\" -c user.email=\"$FACTORY_GIT_EMAIL\" commit -m \"test: add failing tests for the job\" || true"
+
+  - id: implement
+    depends_on: [tdd-lock]
+    model: litellm/coder
+    prompt: |
+      You are the GigaLine coder. Use Git Bash style commands.
+      Implement the smallest change that makes the locked tests pass.
+      Do not edit tests/ or openspec/. Never add .skip or .only.
+      Job: $intake.output
+
+  - id: review
+    depends_on: [implement]
+    model: litellm/reviewer
+    prompt: |
+      You are the GigaLine reviewer (read-only). Use Git Bash style commands.
+      Review the diff for correctness, regressions, security and style. List findings by severity.
+      Implementation notes: $implement.output
+
+  - id: verify
+    depends_on: [review]
+    bash: "node \"$GIGALINE_HOME/scripts/gate.mjs\" test-integrity --base HEAD~1 && node \"$GIGALINE_HOME/scripts/gate.mjs\" baseline"
+
+  - id: ship
+    depends_on: [verify]
+    bash: "git -c user.name=\"$FACTORY_GIT_NAME\" -c user.email=\"$FACTORY_GIT_EMAIL\" commit -am \"feat: implement job\" || true; git push origin HEAD:main"

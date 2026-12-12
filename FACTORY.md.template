@@ -1,0 +1,39 @@
+# FACTORY.md
+
+Written by the factory at the end of a job.
+
+## Job
+
+- Requirement: {{requirement}}
+- Target repository: {{repo}}
+- Started: {{started}}
+- Finished: {{finished}}
+
+## Stages
+
+| Stage | Status | Notes |
+| ----- | ------ | ----- |
+| intake | {{intake}} | |
+| understand | {{understand}} | |
+| spec | {{spec}} | |
+| tdd | {{tdd}} | |
+| implement | {{implement}} | |
+| review | {{review}} | |
+| verify | {{verify}} | |
+| ship | {{ship}} | |
+
+## Decisions
+
+{{decisions}}
+
+## Test results
+
+{{tests}}
+
+## Human interventions
+
+{{human_interventions}}
+
+## Token usage by model
+
+{{usage}}
