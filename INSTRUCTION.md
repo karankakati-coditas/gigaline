@@ -6,12 +6,17 @@ Copy `profiles/example.env` to `profiles/local.env` and set `MODEL_BASE`, `MODEL
 `MODEL_KEY` and a random `LITELLM_MASTER_KEY`. For reporting, also set `FACTORY_URL`,
 `FACTORY_TOKEN` and `TEAM_ID`. This file is git-ignored; never commit it.
 
-## 2. Start the gateway
+## 2. Start the gateway (Docker)
 
 ```sh
 pnpm gateway
 curl http://localhost:4000/health/liveliness
 ```
+
+The gateway runs from the official LiteLLM Docker image. If `DATABASE_URL` is set in `profiles/local.env`
+(for example `postgresql://postgres:<password>@localhost:5433/litellm` for a local Postgres container),
+per-model token usage is stored there and shown at `http://localhost:4000/ui`; `localhost` is rewritten to
+`host.docker.internal` for the container. Without it the gateway still works, with no usage history.
 
 The four aliases (`planner`, `coder`, `reviewer`, `fast`) all point at the model in
 `MODEL_ID`. Switch one by editing its `model:` line in `gateway/config.yaml`, or change

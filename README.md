@@ -20,7 +20,7 @@ recorded and every change pushed under a neutral factory identity.
 - Node.js 22+ and pnpm 10
 - Git and the GitHub CLI (`gh`), logged in
 - Docker Desktop (WSL 2 backend on Windows)
-- `uv` (to install LiteLLM), Playwright Chromium
+- Playwright Chromium (the model gateway itself runs from the official LiteLLM Docker image)
 - An OpenAI-compatible model endpoint and key
 
 ## Quick start
@@ -30,9 +30,8 @@ git clone <this repository>
 cd gigaline
 cp profiles/example.env profiles/local.env   # then fill in real values
 pnpm install
-uv tool install "litellm[proxy]"
 npm i -g opencode-ai @fission-ai/openspec
-pnpm gateway                                  # starts the model gateway on :4000
+pnpm gateway                                  # starts the model gateway (Docker) on :4000
 ```
 
 See [INSTRUCTION.md](INSTRUCTION.md) for how to run the factory and start a job.
