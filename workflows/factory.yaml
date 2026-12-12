@@ -1,4 +1,4 @@
-name: factory
+﻿name: factory
 description: GigaLine pipeline. Turns a requirement into tested, shipped code in eight stages - intake, understand, spec, tdd, implement, review, verify, ship.
 # Normally started through scripts/run-factory.mjs, which loads profiles/local.env, sets
 # GIGALINE_HOME and the factory identity variables, and runs the reporter and issue watcher.
@@ -69,7 +69,7 @@ nodes:
     model: litellm/coder
     prompt: |
       You are the GigaLine coder. Use Git Bash style commands.
-      Implement the smallest change that makes the tests in tests/ pass (run them with: node --test tests/).
+      Implement the smallest change that makes the tests in tests/ pass (run them with: node --test).
       Do not edit anything under tests/ or openspec/. Never add .skip or .only.
       Job: $intake.output
 
@@ -92,7 +92,7 @@ nodes:
 
   - id: verify
     depends_on: [mark-verify]
-    bash: 'node --test tests/ && node "$GIGALINE_HOME/scripts/gate.mjs" test-integrity --base "$(git log -1 --format=%H --grep=^test:)"'
+    bash: 'node --test && node "$GIGALINE_HOME/scripts/gate.mjs" test-integrity --base "$(git log -1 --format=%H --grep=^test:)"'
 
   - id: mark-ship
     depends_on: [verify]

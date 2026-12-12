@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 // Runs the GigaLine pipeline on a target repository.
 //   node scripts/run-factory.mjs --repo <path> --requirement "<one paragraph>" [--wait-minutes 25]
 // - loads profiles/local.env, sets GIGALINE_HOME and the factory git identity
@@ -17,6 +17,7 @@ const home = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const repo = resolve(opt('repo', '.'));
 const requirement = opt('requirement');
 const waitMinutes = Number(opt('wait-minutes', 0));
+const skipMain = args.includes('--skip-main'); // resume: the requirement run already happened; only handle pending issues
 if (!requirement) { console.error('--requirement is required'); process.exit(2); }
 
 // environment
@@ -81,7 +82,7 @@ function pushNow() {
   return sh('git', ['push', 'origin', 'HEAD:main']).status === 0;
 }
 
-const ok = runWorkflow('main', requirement);
+const ok = skipMain ? true : runWorkflow('main', requirement);
 
 // pick up issues that arrived, waiting up to --wait-minutes for the first one
 const deadline = Date.now() + waitMinutes * 60_000;
