@@ -1,4 +1,4 @@
-﻿name: factory
+name: factory
 description: GigaLine pipeline. Turns a requirement into tested, shipped code in eight stages - intake, understand, spec, tdd, implement, review, verify, ship.
 # Normally started through scripts/run-factory.mjs, which loads profiles/local.env, sets
 # GIGALINE_HOME and the factory identity variables, and runs the reporter and issue watcher.

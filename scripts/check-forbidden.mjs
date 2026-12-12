@@ -1,4 +1,4 @@
-﻿// Fails if any forbidden name appears in tracked files or commit messages.
+// Fails if any forbidden name appears in tracked files or commit messages.
 // Author names/emails and the repository owner are not checked: they are outside what the factory writes.
 // The list comes from the FORBIDDEN_NAMES environment variable (comma-separated) or from
 // profiles/local.env. It is never stored in the repository.

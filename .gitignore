@@ -1,4 +1,4 @@
-﻿# secrets and local state
+# secrets and local state
 profiles/*.env
 !profiles/example.env
 .env

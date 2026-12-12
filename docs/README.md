@@ -1,4 +1,4 @@
-﻿# Stages
+# Stages
 
 One page per stage:
 

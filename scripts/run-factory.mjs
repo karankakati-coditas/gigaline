@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 // Runs the GigaLine pipeline on a target repository.
 //   node scripts/run-factory.mjs --repo <path> --requirement "<one paragraph>" [--wait-minutes 25]
 // - loads profiles/local.env, sets GIGALINE_HOME and the factory git identity
