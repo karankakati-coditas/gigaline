@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `pnpm factory`: a long-running factory with a prompt, a `pnpm submit` command for another terminal, and GitHub issues pulled by label. Preflight checks, a clean-tree guard, stale-run cleanup, pause on failure, configurable push branch (`FACTORY_PUSH_REF`).
+
 ### Changed
 
 - The model gateway now runs from the official LiteLLM Docker image (ships a working Prisma setup), with optional Postgres for per-model usage.

@@ -100,4 +100,4 @@ nodes:
 
   - id: ship
     depends_on: [mark-ship]
-    bash: 'git add -A && git -c user.name="$FACTORY_GIT_NAME" -c user.email="$FACTORY_GIT_EMAIL" commit -m "feat: implement job" || true; git push origin HEAD:main'
+    bash: 'git add -A && git -c user.name="$FACTORY_GIT_NAME" -c user.email="$FACTORY_GIT_EMAIL" commit -m "feat: implement job" || true; git push origin HEAD:"$FACTORY_PUSH_REF"'

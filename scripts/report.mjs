@@ -92,6 +92,7 @@ const sendDone = () => send({ type: 'done', summary: readState() });
 
 async function serve() {
   await sendPipeline();
+  const daemon = process.argv.includes('--daemon'); // factory daemon: heartbeat between jobs, done is sent per job by finish.mjs
   let stopping = false;
   const stop = () => { stopping = true; };
   process.on('SIGINT', stop);
@@ -100,10 +101,10 @@ async function serve() {
     await sendHeartbeat();
     for (let waited = 0; waited < HEARTBEAT_MS && !stopping; waited += 1000) {
       await new Promise((r) => setTimeout(r, 1000));
-      if (waited % 5000 === 0 && readState().status === 'done') stopping = true;
+      if (!daemon && waited % 5000 === 0 && readState().status === 'done') stopping = true;
     }
   }
-  await sendDone();
+  if (!daemon) await sendDone();
 }
 
 const [, , cmd, ...rest] = process.argv;

@@ -13,6 +13,8 @@
     "lint": "node scripts/lint.mjs",
     "check": "pnpm lint && node scripts/check-forbidden.mjs",
     "gateway": "powershell -NoProfile -File scripts/start-gateway.ps1",
+    "factory": "node scripts/factory.mjs",
+    "submit": "node scripts/submit.mjs",
     "watch:issues": "node scripts/issue-watcher.mjs",
     "report": "node scripts/report.mjs"
   }

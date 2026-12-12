@@ -32,6 +32,8 @@ cp profiles/example.env profiles/local.env   # then fill in real values
 pnpm install
 npm i -g opencode-ai @fission-ai/openspec
 pnpm gateway                                  # starts the model gateway (Docker) on :4000
+# set TARGET_REPO in profiles/local.env, then:
+pm run factory                                # start the factory and type requirements at its prompt
 ```
 
 See [INSTRUCTION.md](INSTRUCTION.md) for how to run the factory and start a job.

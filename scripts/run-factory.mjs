@@ -21,11 +21,12 @@ const skipMain = args.includes('--skip-main'); // resume: the requirement run al
 if (!requirement) { console.error('--requirement is required'); process.exit(2); }
 
 // environment
-const env = { ...process.env, GIGALINE_HOME: home };
+const env = { ...process.env, GIGALINE_HOME: home, FACTORY_PUSH_REF: process.env.FACTORY_PUSH_REF || 'main' };
 for (const line of readFileSync(join(home, 'profiles/local.env'), 'utf8').split(/\r?\n/)) {
   const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)=(.*)$/);
   if (m) env[m[1]] = m[2].trim();
 }
+delete env.DATABASE_URL; // belongs to the model gateway; Archon would mistake it for its own database
 const logs = join(repo, 'factory-logs');
 mkdirSync(logs, { recursive: true });
 mkdirSync(join(repo, '.archon/workflows'), { recursive: true });
@@ -79,7 +80,7 @@ function transcripts() {
 function pushNow() {
   sh('git', ['add', '-A']);
   sh('git', ['-c', `user.name=${env.FACTORY_GIT_NAME}`, '-c', `user.email=${env.FACTORY_GIT_EMAIL}`, 'commit', '-m', 'docs: update FACTORY.md']);
-  return sh('git', ['push', 'origin', 'HEAD:main']).status === 0;
+  return sh('git', ['push', 'origin', `HEAD:${env.FACTORY_PUSH_REF}`]).status === 0;
 }
 
 const ok = skipMain ? true : runWorkflow('main', requirement);

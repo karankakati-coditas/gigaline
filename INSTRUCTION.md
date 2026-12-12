@@ -22,23 +22,43 @@ The four aliases (`planner`, `coder`, `reviewer`, `fast`) all point at the model
 `MODEL_ID`. Switch one by editing its `model:` line in `gateway/config.yaml`, or change
 `MODEL_ID` in `profiles/local.env` to switch all of them.
 
-## 3. Start a job
+## 3. Start the factory
 
-Either:
+Set `TARGET_REPO` (path of the cloned target repository) in `profiles/local.env`, then:
 
-- open a GitHub issue using the **Story** template (title, story, acceptance criteria).
-  Start the watcher with `node scripts/issue-watcher.mjs`; it polls every 3 minutes and
-  appends new issues to `factory-logs/inbox.json`; or
-- write a one-paragraph requirement and start the workflow:
-  `archon workflow run workflows/factory.yaml` from the target repository.
+```sh
+pnpm factory
+```
 
-## 4. Follow the stages
+It checks the target repo (must be clean), the model gateway and GitHub login, clears stale records
+from an earlier crashed run, starts the reporter and the issue watcher, and shows a prompt.
+Flags override `local.env`: `--repo <path>`, `--label story`, `--push-branch main`.
 
-Each stage writes to `factory-logs/` (prompts, logs, decisions, screenshots) and updates
-`factory-logs/state.json`. Start the reporter with `node scripts/report.mjs serve` to send
-heartbeats to Factory Floor. See [docs/](docs/) for one page per stage.
+## 4. Give it requirements
 
-## 5. Finish
+Jobs run one at a time, in arrival order. Three ways in:
 
-The `ship` stage pushes to `main`, writes `FACTORY.md` from `FACTORY.md.template` and
-sends `done`. Nobody should type into the target repository during a run.
+- **At the prompt:** type a requirement and press Enter. `/file <path>` reads a requirements text
+  file; `/paste` takes several lines (end with a line containing only a dot).
+- **From another terminal:** `pnpm submit "requirement text"` or `pnpm submit --file requirements.txt`.
+- **GitHub issues:** open an issue with the **Story** template (it adds the `story` label) on the
+  target repo. The watcher pulls labelled issues every 3 minutes (`ISSUE_LABEL` / `--label`).
+
+Other prompt commands: `/status`, `/queue`, `/resume`, `/quit` (finishes the current job first).
+
+If a job fails, nothing is pushed by the final step, Factory Floor shows `blocked`, and the queue
+pauses until you type `/resume`.
+
+## 5. Follow the stages
+
+Each stage writes to `factory-logs/` in the target repo (prompts, logs, decisions) and updates
+`factory-logs/state.json`; the reporter sends heartbeats to Factory Floor. See [docs/](docs/) for
+one page per stage.
+
+## 6. Finish
+
+After each job the factory writes `FACTORY.md` from `FACTORY.md.template`, sends `done` and pushes to
+`FACTORY_PUSH_REF` (default `main`; use a trial branch for the first runs). Nobody should type into
+the target repository during a run.
+
+`scripts/run-factory.mjs` is still available for a single scripted run.
