@@ -10,6 +10,7 @@
 // Settings come from profiles/local.env; real environment variables take precedence
 // (used to point a dry run at a local echo server).
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const STAGES = ['intake', 'understand', 'spec', 'tdd', 'implement', 'review', 'verify', 'ship'];
 const TIMEOUT_MS = 5000;
@@ -18,7 +19,8 @@ const MAX_PER_MINUTE = 30;
 
 function loadEnv() {
   const out = {};
-  const f = 'profiles/local.env';
+  // profiles/local.env lives in the GigaLine checkout, not in the target repo we run inside.
+  const f = fileURLToPath(new URL('../profiles/local.env', import.meta.url));
   if (existsSync(f)) {
     for (const line of readFileSync(f, 'utf8').split(/\r?\n/)) {
       const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)=(.*)$/);

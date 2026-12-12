@@ -14,7 +14,7 @@ const inboxPath = 'factory-logs/inbox.json';
 function poll() {
   const a = ['issue', 'list', '--state', 'open', '--json', 'number,title,body'];
   if (repo) a.push('--repo', repo);
-  const r = spawnSync('gh', a, { encoding: 'utf8', shell: process.platform === 'win32' });
+  const r = spawnSync('gh', a, { encoding: 'utf8' });
   if (r.status !== 0) { console.error('gh issue list failed:', r.stderr.trim()); return; }
   const issues = JSON.parse(r.stdout || '[]');
   mkdirSync('factory-logs', { recursive: true });
