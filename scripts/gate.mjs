@@ -37,9 +37,9 @@ function hasScript(cwd, name) {
 function baseline(cwd) {
   run(cwd, 'pnpm', ['install']);
   if (hasScript(cwd, 'db:reset')) run(cwd, 'pnpm', ['db:reset']);
-  run(cwd, 'pnpm', ['-r', 'typecheck']);
-  run(cwd, 'pnpm', ['-r', 'test']);
-  run(cwd, 'pnpm', ['-r', 'build']);
+  run(cwd, 'pnpm', ['-r', '--if-present', 'typecheck']);
+  run(cwd, 'pnpm', ['-r', '--if-present', 'test']);
+  run(cwd, 'pnpm', ['-r', '--if-present', 'build']);
 }
 
 function git(cwd, args) {
@@ -54,9 +54,9 @@ switch (cmd) {
     break;
   case 'task': {
     const filter = opt('tests');
-    if (filter) run(repo, 'pnpm', ['-r', 'test', '--', filter]);
-    run(repo, 'pnpm', ['-r', 'test']);
-    run(repo, 'pnpm', ['-r', 'typecheck']);
+    if (filter) run(repo, 'pnpm', ['-r', '--if-present', 'test', '--', filter]);
+    run(repo, 'pnpm', ['-r', '--if-present', 'test']);
+    run(repo, 'pnpm', ['-r', '--if-present', 'typecheck']);
     break;
   }
   case 'final': {
